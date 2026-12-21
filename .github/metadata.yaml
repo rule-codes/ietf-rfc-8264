@@ -1,0 +1,2 @@
+description: Use this package when you check that a string belongs to the PRECIS FreeformClass of RFC 8264, or need the PRECIS derived property value of a code point.
+class: standard
