@@ -2,7 +2,7 @@ public import IETF_RFC_5892
 
 extension IETF.RFC.`8264` {
 
-    @frozen public enum Value: Sendable, Hashable, CaseIterable {
+    @frozen public enum Value: Hashable, CaseIterable {
 
         case pvalid
 

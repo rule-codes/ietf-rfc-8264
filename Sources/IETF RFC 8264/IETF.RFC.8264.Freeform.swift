@@ -2,7 +2,7 @@ public import IETF_RFC_5892
 
 extension IETF.RFC.`8264` {
 
-    @frozen public struct Freeform: Sendable, Hashable {
+    @frozen public struct Freeform: Hashable {
 
         public let scalars: [Unicode.Scalar]
 
