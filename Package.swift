@@ -17,6 +17,7 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5892", branch: "main"),
+        .package(url: "https://github.com/rule-codes/unicode-normalization", branch: "main"),
     ],
     targets: [
         .target(
@@ -24,12 +25,15 @@ let package = Package(
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "IETF RFC 5892", package: "ietf-rfc-5892"),
+                .product(name: "Unicode Normalization", package: "unicode-normalization"),
             ]
         ),
         .testTarget(
             name: "IETF RFC 8264 Tests",
             dependencies: [
-                .target(name: "IETF RFC 8264")
+                .target(name: "IETF RFC 8264"),
+                .product(name: "IETF RFC 5892", package: "ietf-rfc-5892"),
+                .product(name: "Unicode Normalization", package: "unicode-normalization"),
             ]
         ),
     ],

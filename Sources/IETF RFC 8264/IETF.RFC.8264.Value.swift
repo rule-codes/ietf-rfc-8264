@@ -1,4 +1,5 @@
 public import IETF_RFC_5892
+internal import Unicode_Normalization
 
 extension IETF.RFC.`8264` {
 
@@ -33,8 +34,11 @@ extension IETF.RFC.`8264`.Value {
         } else if Category.oldHangulJamo.contains(scalar)
             || scalar.properties.isDefaultIgnorableCodePoint
             || scalar.properties.isNoncharacterCodePoint
+            || scalar.properties.generalCategory == .control
         {
             self = .disallowed
+        } else if Unicode.Normalization.Form.kc.normalize([scalar]) != [scalar] {
+            self = .freePVal
         } else {
             self.init(category: scalar.properties.generalCategory)
         }
@@ -52,9 +56,6 @@ extension IETF.RFC.`8264`.Value {
 
     init(category: Unicode.GeneralCategory) {
         switch category {
-        case .control:
-            self = .disallowed
-
         case .lowercaseLetter, .uppercaseLetter, .otherLetter, .decimalNumber, .modifierLetter,
             .nonspacingMark, .spacingMark:
             self = .pvalid
