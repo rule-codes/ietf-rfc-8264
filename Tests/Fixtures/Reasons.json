@@ -1,0 +1,16 @@
+[
+  {
+    "place": "Sources/IETF RFC 8264/IETF.RFC.8264.Value.swift IETF.RFC.`8264`.Value.init unrun",
+    "digest": "9feea006e389c1e3",
+    "claim": "unreachable",
+    "reason": "Only init(freeform:) calls this initializer, with a value from IETF.RFC.`5892`.Value(exception:). That one gives pvalid, contexto or disallowed, the three values that the Exceptions table of RFC 5892 has, and never contextj. The compiler asks for the case because the switch has to name every value of IETF.RFC.`5892`.Value.",
+    "writer": 9676
+  },
+  {
+    "place": "Sources/IETF RFC 8264/IETF.RFC.8264.Value.swift IETF.RFC.`8264`.Value.init unrun",
+    "digest": "c8039c97926b3a94",
+    "claim": "unreachable",
+    "reason": "Only init(freeform:) calls this initializer, with a value from IETF.RFC.`5892`.Value(exception:). That one gives pvalid, contexto or disallowed, the three values that the Exceptions table of RFC 5892 has, and never unassigned. The compiler asks for the case because the switch has to name every value of IETF.RFC.`5892`.Value.",
+    "writer": 9676
+  }
+]
